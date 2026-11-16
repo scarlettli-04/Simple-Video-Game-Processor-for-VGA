@@ -11,8 +11,8 @@ entity game is
            SW2       : in  STD_LOGIC;
            SW3       : in  STD_LOGIC;
 
-           pixel_x   : in  STD_LOGIC_VECTOR(9 downto 0);
-           pixel_y   : in  STD_LOGIC_VECTOR(9 downto 0);
+           hpos      : in  STD_LOGIC_VECTOR(9 downto 0);
+           vpos      : in  STD_LOGIC_VECTOR(9 downto 0);
 
            red       : out STD_LOGIC_VECTOR(7 downto 0);
            green     : out STD_LOGIC_VECTOR(7 downto 0);
@@ -124,12 +124,12 @@ begin
     end process;
 
     --------------------- Colour generation ---------------------
-    process(pixel_x, pixel_y, ball_x, ball_y, p1_y, p2_y)
+    process(hpos, vpos, ball_x, ball_y, p1_y, p2_y)
         variable x : integer;
         variable y : integer;
     begin
-        x := to_integer(unsigned(pixel_x));
-        y := to_integer(unsigned(pixel_y));
+        x := to_integer(unsigned(hpos));
+        y := to_integer(unsigned(vpos));
 
         -- Default: Green background
         red   <= "00000000";
