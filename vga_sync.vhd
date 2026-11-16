@@ -6,8 +6,8 @@ entity vga_sync is
     Port ( clk_25 : in  STD_LOGIC;
            rst    : in  STD_LOGIC;
           
-           hysnch : out STD_LOGIC;
-           vsynch : out STD_LOGIC;
+           hsync : out STD_LOGIC;
+           vsync : out STD_LOGIC;
            active : out STD_LOGIC;
           
            hpos   : out STD_LOGIC_VECTOR (9 downto 0);
