@@ -83,16 +83,16 @@ begin
             elsif (game_tick = '1') then
                 -- Player 1 movement
                 if (SW0 = '1') and (p1_y > TOP_WALL) then
-                    p1_y <= p1_y - 5; -- move paddle up
+                    p1_y <= p1_y - 2; -- move paddle up
                 elsif (SW1 = '1') and (p1_y < BOTTOM_WALL) then
-                    p1_y <= p1_y + 5; -- move paddle down
+                    p1_y <= p1_y + 2; -- move paddle down
                 end if;
 
                 -- Player 2 movement
                 if (SW2 = '1') and (p2_y > TOP_WALL) then
-                    p2_y <= p2_y - 5; -- move paddle up
+                    p2_y <= p2_y - 2; -- move paddle up
                 elsif (SW3 = '1') and (p2_y < BOTTOM_WALL) then
-                    p2_y <= p2_y + 5; -- move paddle down
+                    p2_y <= p2_y + 2; -- move paddle down
                 end if;
 
                 -- Ball movement
