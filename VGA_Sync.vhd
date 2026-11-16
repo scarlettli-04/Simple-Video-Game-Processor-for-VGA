@@ -67,8 +67,8 @@ begin
   end process;
 
   --------------- Generate HSYNC and VSYNC ---------------
-  -- ex. for sync signal format -----------------------------_______------
-  --                            <-
+  -- ex. for sync signal format ----------------------------__________--------
+  --                            <--    active    --><- FP -><- sync -><- BP ->
   process(clk_25)
   begin
       if rising_edge(clk_25) then
