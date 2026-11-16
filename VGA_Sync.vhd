@@ -97,17 +97,20 @@ begin
   
   ------------------- Active video area ------------------
   if (h_cnt < H_ACTIVE) then
+      -- 0 <= h_cnt < 640 --> pixel active in horizontal
       h_active <= '1';
   else
       h_active <= '0';
   end if;
   
   if (v_cnt < V_ACTIVE) then
+      -- 0 <= v_cnt < 525 --> pixel active in vertical
       v_active <= '1';
   else
       v_active <= '0';
   end if;
 
+  -- for current pixel to be in visible screen, BOTH counters must be within their active regions
   active <= h_active and v_active;
 
   -------- Horizontal and vertical pixel position --------
