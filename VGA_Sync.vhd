@@ -67,6 +67,8 @@ begin
   end process;
 
   --------------- Generate HSYNC and VSYNC ---------------
+  -- ex. for sync signal format -----------------------------_______------
+  --                            <-
   process(clk_25)
   begin
       if rising_edge(clk_25) then
@@ -75,12 +77,16 @@ begin
               vsync <= '1';
           else
               if ((h_cnt >= H_ACTIVE + H_FP) AND (h_cnt < H_ACTIVE + H_FP + H_SYNC)) then
+                  -- sync pulse is 96
+                  -- 656 <= h_cnt < 752 snyc pulse is low
                   hsync <= '0';
               else
                   hsync <= '1';
               end if;
 
               if ((v_cnt >= V_ACTIVE + V_FP) AND (v_cnt < V_ACTIVE + V_FP + V_SYNC)) then
+                  -- sync pulse is 2
+                  -- 490 <= v_cnt < 492 snyc pulse is low
                   vsync <= '0';
               else
                   vsync <= '1';
@@ -106,11 +112,13 @@ begin
 
   -------- Horizontal and vertical pixel position --------
   if (h_active = '1') then
-      hpos <= STD_LOGIC_VECTOR(h_cnt)
-  elsif (V_active = '1') then
-      Vpos <= STD_LOGIC_VECTOR(V_cnt)
+      hpos <= STD_LOGIC_VECTOR(h_cnt);
   else 
       hpos <= (others => '0');
+
+  if (V_active = '1') then
+      Vpos <= STD_LOGIC_VECTOR(V_cnt);
+  else 
       Vpos <= (others => '0');
 
 end Behavioral;
