@@ -3,13 +3,13 @@ use IEEE.STD_LOGIC_1164.ALL;
 use IEEE.NUMERIC_STD.ALL;
 
 entity game is
-    Port ( clk    : in  STD_LOGIC;
-           rst    : in  STD_LOGIC;
+    Port ( clk       : in  STD_LOGIC;
+           rst       : in  STD_LOGIC;
 
-           SW0       : in  STD_LOGIC;
-           SW1       : in  STD_LOGIC;
-           SW2       : in  STD_LOGIC;
-           SW3       : in  STD_LOGIC;
+           SW0       : in  STD_LOGIC; -- p1 movement up
+           SW1       : in  STD_LOGIC; -- p1 movement down
+           SW2       : in  STD_LOGIC; -- p2 movement up
+           SW3       : in  STD_LOGIC; -- p2 movement down
 
            hpos      : in  STD_LOGIC_VECTOR(9 downto 0);
            vpos      : in  STD_LOGIC_VECTOR(9 downto 0);
@@ -21,40 +21,45 @@ end game;
 
 
 architecture Behavioral of game is
+    signal reset : STD_LOGIC := '0';
+    
     ---------------------- Ball position ----------------------
+    -- *Ball starts in the middle of the active image area (640 x 480)
     signal ball_x : integer range 0 to 639 := 320;
     signal ball_y : integer range 0 to 479 := 240;
 
     ---------------------- Ball direction ---------------------
+    -- 1: move right or down
+    -- -1: move left or up
     signal dx : integer range -1 to 1 := 1;
     signal dy : integer range -1 to 1 := 1;
 
     --------------------- Paddle positions --------------------
-    signal p1_y : integer range 10 to 400 := 200;
-    signal p2_y : integer range 10 to 400 := 200;
+    signal p1_y : integer range 10 to 470 := 240;
+    signal p2_y : integer range 10 to 470 := 240;
 
     ------------------------ Dimensions ------------------------
     constant BALL_SIZE   : integer := 12;
-    constant PADDLE_H    : integer := 70;
+    constant PADDLE_H    : integer := 80;
     constant PADDLE_W    : integer := 12;
-
     constant TOP_WALL    : integer := 10;
     constant BOTTOM_WALL : integer := 470;
+    constant TOP_GATE    : integer := 100;
+    constant BOTTOM_GATE : integer := 370;
 
     --------------------- Game update pulse ---------------------
     signal game_tick : STD_LOGIC := '0';
-    signal counter : integer range 0 to 1000000 := 0;
+    signal counter : integer range 0 to 500000 := 0;
 
 begin
     --------------------- Game update clock ---------------------
     process(clk)
     begin
         if (rising_edge(clk)) then
-
-            if (reset = '1') then
+            if (rst = '1') then
                 counter <= 0;
                 game_tick <= '0';
-            elsif (counter = 1000000) then
+            elsif (counter = 500000) then
                 counter <= 0;
                 game_tick <= '1';
             else
@@ -68,28 +73,26 @@ begin
     process(clk)
     begin
         if (rising_edge(clk)) then
-            if (reset = '1') then
+            if (rst = '1') then
                 ball_x <= 320;
                 ball_y <= 240;
-        
                 dx <= 1;
                 dy <= 1;
-
-                player1_y <= 200;
-                player2_y <= 200;
+                p1_y <= 240;
+                p2_y <= 240;
             elsif (game_tick = '1') then
                 -- Player 1 movement
-                if (SW0 = '1') and (p1_y > 10) then
-                    p1_y <= p1_y - 5;
-                elsif (SW1 = '1') and (player1_y < 400) then
-                    p1_y <= p1_y + 5;
+                if (SW0 = '1') and (p1_y > TOP_WALL) then
+                    p1_y <= p1_y - 5; -- move paddle up
+                elsif (SW1 = '1') and (p1_y < BOTTOM_WALL) then
+                    p1_y <= p1_y + 5; -- move paddle down
                 end if;
 
                 -- Player 2 movement
-                if (SW2 = '1') and (p2_y > 10) then
-                    p2_y <= p2_y - 5;
-                elsif (SW3 = '1') and (p2_y < 400) then
-                    p2_y <= p2_y + 5;
+                if (SW2 = '1') and (p2_y > TOP_WALL) then
+                    p2_y <= p2_y - 5; -- move paddle up
+                elsif (SW3 = '1') and (p2_y < BOTTOM_WALL) then
+                    p2_y <= p2_y + 5; -- move paddle down
                 end if;
 
                 -- Ball movement
@@ -112,12 +115,10 @@ begin
                 end if;
 
                 -- Ball passes left or right gate
-                if (ball_x <= 0) or (ball_x >= 628) then
-                    ball_x <= 320;
-                    ball_y <= 240;
-                    
-                    dx <= -dx;
-                    dy <= -dy;
+                -- TO DO: IMPLEMENT COLOUR CHANGE AND COLLISION WITH WALL
+                if (ball_x <= 0) or (ball_x >= 640) then
+                    reset <= '1';
+                    rst <= reset;
                 end if;
             end if;
         end if;
@@ -137,7 +138,13 @@ begin
         blue  <= "00000000";
 
         -- White borders
-        if (x < 10) or (x >= 630) or (y < 10) or (y >= 470) then
+        if (x < TOP_WALL) or (x >= 630) or (y < TOP_WALL) or (y >= BOTTOM_WALL) then
+            red   <= "11111111";
+            green <= "11111111";
+            blue  <= "11111111";
+
+        -- Dashed mid line
+        elsif (x >= 318) and (x <= 321) then
             red   <= "11111111";
             green <= "11111111";
             blue  <= "11111111";
