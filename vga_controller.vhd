@@ -21,8 +21,8 @@ architecture Behavioral of vga_controller is
     Port ( clk_25 : in  STD_LOGIC;
            rst    : in  STD_LOGIC;
           
-           hsync : out STD_LOGIC;
-           vsync : out STD_LOGIC;
+           hsync  : out STD_LOGIC;
+           vsync  : out STD_LOGIC;
            active : out STD_LOGIC;
           
            hpos   : out STD_LOGIC_VECTOR (9 downto 0);
