@@ -2,7 +2,7 @@ library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 use IEEE.NUMERIC_STD.ALL;
 
-entity VGA_Sync is
+entity vga_sync is
     Port ( clk_25 : in  STD_LOGIC;
            rst    : in  STD_LOGIC;
           
@@ -12,10 +12,10 @@ entity VGA_Sync is
           
            hpos   : out STD_LOGIC_VECTOR (9 downto 0);
            vpos   : out STD_LOGIC_VECTOR (9 downto 0));
-end VGA_Sync;
+end vga_sync;
 
   
-architecture Behavioral of VGA_Sync is
+architecture Behavioral of vga_sync is
 ------------------ Horizontal parameters ------------------
 constant H_TOTAL  : integer := 800;      -- Complete Line
 constant H_FP     : integer := 16;       -- Front Porch
