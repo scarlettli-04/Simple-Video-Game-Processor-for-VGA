@@ -1,0 +1,32 @@
+V3 19
+FL /home/student2/s225li/coe758/project2/clock_divider.vhd 2026/11/16.12:35:44 O.87xd
+EN work/clock_divider 1794863703 \
+      FL /home/student2/s225li/coe758/project2/clock_divider.vhd \
+      PB ieee/std_logic_1164 1325952872
+AR work/clock_divider/Behavioral 1794863704 \
+      FL /home/student2/s225li/coe758/project2/clock_divider.vhd \
+      EN work/clock_divider 1794863703
+FL /home/student2/s225li/coe758/project2/frame_gen.vhd 2026/11/16.16:14:48 O.87xd
+EN work/frame_gen 1794863709 \
+      FL /home/student2/s225li/coe758/project2/frame_gen.vhd \
+      PB ieee/std_logic_1164 1325952872 PB ieee/NUMERIC_STD 1325952877
+AR work/frame_gen/Behavioral 1794863710 \
+      FL /home/student2/s225li/coe758/project2/frame_gen.vhd EN work/frame_gen 1794863709
+FL /home/student2/s225li/coe758/project2/game.vhd 2026/11/16.16:13:40 O.87xd
+EN work/game 1794863707 FL /home/student2/s225li/coe758/project2/game.vhd \
+      PB ieee/std_logic_1164 1325952872 PB ieee/NUMERIC_STD 1325952877
+AR work/game/Behavioral 1794863708 \
+      FL /home/student2/s225li/coe758/project2/game.vhd EN work/game 1794863707
+FL /home/student2/s225li/coe758/project2/vga_controller.vhd 2026/11/16.15:53:17 O.87xd
+EN work/vga_controller 1794863711 \
+      FL /home/student2/s225li/coe758/project2/vga_controller.vhd \
+      PB ieee/std_logic_1164 1325952872 PB ieee/NUMERIC_STD 1325952877
+AR work/vga_controller/Behavioral 1794863712 \
+      FL /home/student2/s225li/coe758/project2/vga_controller.vhd \
+      EN work/vga_controller 1794863711 CP clock_divider CP vga_sync CP game \
+      CP frame_gen
+FL /home/student2/s225li/coe758/project2/vga_sync.vhd 2026/11/16.13:05:40 O.87xd
+EN work/vga_sync 1794863705 FL /home/student2/s225li/coe758/project2/vga_sync.vhd \
+      PB ieee/std_logic_1164 1325952872 PB ieee/NUMERIC_STD 1325952877
+AR work/vga_sync/Behavioral 1794863706 \
+      FL /home/student2/s225li/coe758/project2/vga_sync.vhd EN work/vga_sync 1794863705

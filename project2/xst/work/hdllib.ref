@@ -1,0 +1,10 @@
+EN vga_sync NULL /home/student2/s225li/coe758/project2/vga_sync.vhd sub00/vhpl00 1794863705
+AR clock_divider behavioral /home/student2/s225li/coe758/project2/clock_divider.vhd sub00/vhpl02 1794863704
+EN clock_divider NULL /home/student2/s225li/coe758/project2/clock_divider.vhd sub00/vhpl01 1794863703
+AR vga_sync behavioral /home/student2/s225li/coe758/project2/vga_sync.vhd sub00/vhpl03 1794863706
+AR game behavioral /home/student2/s225li/coe758/project2/game.vhd sub00/vhpl05 1794863708
+AR vga_controller behavioral /home/student2/s225li/coe758/project2/vga_controller.vhd sub00/vhpl07 1794863712
+EN game NULL /home/student2/s225li/coe758/project2/game.vhd sub00/vhpl04 1794863707
+AR frame_gen behavioral /home/student2/s225li/coe758/project2/frame_gen.vhd sub00/vhpl09 1794863710
+EN frame_gen NULL /home/student2/s225li/coe758/project2/frame_gen.vhd sub00/vhpl08 1794863709
+EN vga_controller NULL /home/student2/s225li/coe758/project2/vga_controller.vhd sub00/vhpl06 1794863711

@@ -1,0 +1,1 @@
+xst -intstyle ise -ifn "/home/student2/s225li/coe758/project2/vga_sync.xst" -ofn "/home/student2/s225li/coe758/project2/vga_sync.syr" 

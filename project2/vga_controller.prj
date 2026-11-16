@@ -1,0 +1,5 @@
+vhdl work "vga_sync.vhd"
+vhdl work "game.vhd"
+vhdl work "frame_gen.vhd"
+vhdl work "clock_divider.vhd"
+vhdl work "vga_controller.vhd"
