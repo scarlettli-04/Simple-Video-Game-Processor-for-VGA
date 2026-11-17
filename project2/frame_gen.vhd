@@ -8,7 +8,7 @@
 -- Project Name: 
 -- Target Devices: 
 -- Tool versions: 
--- Description: 
+-- Description:    RGB generation
 --
 -- Dependencies: 
 --
@@ -28,7 +28,7 @@ entity frame_gen is
            hpos       : in  STD_LOGIC_VECTOR(9 downto 0);
            vpos       : in  STD_LOGIC_VECTOR(9 downto 0);
 		   active	  : in  STD_LOGIC;
-			  
+
 		   ball_x_pos : in STD_LOGIC_VECTOR (9 downto 0);
 		   ball_y_pos : in STD_LOGIC_VECTOR (9 downto 0);
 		   p1		  : in STD_LOGIC_VECTOR (9 downto 0);
@@ -40,7 +40,7 @@ entity frame_gen is
 end frame_gen;
 
 architecture Behavioral of frame_gen is
-	 ------------------------ Dimensions ------------------------
+	------------------------ Dimensions ------------------------
     constant BALL_SIZE   : integer := 12;
     constant PADDLE_H    : integer := 80; -- paddle height
     constant PADDLE_W    : integer := 12; -- paddle width
@@ -50,23 +50,22 @@ architecture Behavioral of frame_gen is
     constant LEFT_WALL 	 : integer := 630;
     constant TOP_GATE    : integer := 100;
     constant BOTTOM_GATE : integer := 370;
-	constant SPEED		 : integer := 2;
 
 begin
-   --------------------- Colour generation --------------------
+    --------------------- Colour generation --------------------
     process(hpos, vpos, ball_x_pos, ball_y_pos, p1, p2, active)
 		 -- Horizontal and vertical positions for pixel
 		 variable x : integer;
 		 variable y : integer;
-		 
+
 		 -- Player position
 		 variable p1_y : integer;
 		 variable p2_y : integer;
-		 
+
 		 -- Ball position
 		 variable ball_x : integer;
 		 variable ball_y : integer;
-		 
+
     begin
         x 		:= to_integer(unsigned(hpos));
         y 		:= to_integer(unsigned(vpos));
@@ -74,7 +73,7 @@ begin
         p2_y 	:= to_integer(unsigned(p2));
 		ball_x 	:= to_integer(unsigned(ball_x_pos));
         ball_y 	:= to_integer(unsigned(ball_y_pos));
-		  
+
 		  if (active = '1') then
 			  -- Default: Green background
 			  red   <= "00000000";
@@ -109,11 +108,11 @@ begin
 						green <= "00000000";
 						blue  <= "00000000";
 					end if;
-					
+
 					red   <= "11111111";
 					green <= "11111111";
 					blue  <= "00000000";
-					
+
 			  -- Dashed mid line
 			  elsif (x >= 318) and (x <= 321) then
 					red   <= "11111111";
