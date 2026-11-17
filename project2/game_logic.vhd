@@ -118,23 +118,23 @@ begin
             elsif (game_tick = '1') then
                 --------------------- Player 1 movement --------------------
 				-- Movement up and down is permitted if p1 position is between 20 < p1_y < 460
-                if (SW0 = '1') and (p1_y - BALL_SIZE > BOTTOM_WALL_y1) then
-                    p1_y <= p1_y - SPEED; -- move paddle down
+                if (SW0 = '1') and (p1_y + BALL_SIZE < TOP_WALL_y2) then
+                    p1_y <= p1_y - SPEED; -- move paddle up
 				end if;
 
-                if (SW1 = '1') and (p1_y + BALL_SIZE < TOP_WALL_y2) then
-                    p1_y <= p1_y + SPEED; -- move paddle up
+                if (SW1 = '1') and (p1_y - BALL_SIZE > BOTTOM_WALL_y1) then
+                    p1_y <= p1_y + SPEED; -- move paddle down
                 end if;
 				------------------------------------------------------------
 
                 --------------------- Player 2 movement --------------------
 				-- Movement up and down is permitted if p1 position is between 20 < p1_y < 460
-                if (SW2 = '1') and (p2_y - BALL_SIZE > BOTTOM_WALL_y1) then
-                    p2_y <= p2_y - SPEED; -- move paddle down
+                if (SW2 = '1') and (p2_y + BALL_SIZE < TOP_WALL_y2) then
+                    p2_y <= p2_y - SPEED; -- move paddle up
                 end if;
 
-				if (SW3 = '1') and (p2_y + BALL_SIZE < TOP_WALL_y2) then
-                    p2_y <= p2_y + SPEED; -- move paddle up
+				if (SW3 = '1') and (p2_y - BALL_SIZE > BOTTOM_WALL_y1) then
+                    p2_y <= p2_y + SPEED; -- move paddle down
                 end if;
 				------------------------------------------------------------
 
@@ -161,12 +161,20 @@ begin
 				-- Paddles comes out 40 pixels from left
                 if (ball_x - BALL_SIZE <= 40 + PADDLE_W) and (ball_x + BALL_SIZE >= 40) and (ball_y + BALL_SIZE >= p1_y - PADDLE_H) and (ball_y - BALL_SIZE <= p1_y + PADDLE_H) then
 					dx <= -dx;
+					-- Check if ball hits top or bottom of paddle specifically
+					if (ball_y + BALL_SIZE >= p1_y - PADDLE_H) or (ball_y - BALL_SIZE <= p1_y + PADDLE_H) then
+						dy <= -dy;
+					end if;
                 end if;
 
                 -- Right paddle collision (p2)
 				-- Paddles outer edge is at 590 pixels
                 if (ball_x - BALL_SIZE <= 590 + PADDLE_W) and (ball_x + BALL_SIZE >= 590) and (ball_y + BALL_SIZE >= p2_y - PADDLE_H) and (ball_y - BALL_SIZE <= p2_y + PADDLE_H) then
                     dx <= -dx;
+					-- Check if ball hits top or bottom of paddle specifically
+					if (ball_y + BALL_SIZE >= p2_y - PADDLE_H) or (ball_y - BALL_SIZE <= p2_y + PADDLE_H) then
+						dy <= -dy;
+					end if;
                 end if;
 
                 -- Ball passes left or right gate
