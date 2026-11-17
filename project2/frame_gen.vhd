@@ -95,7 +95,7 @@ begin
 			  red   <= "00000000";
 			  green <= "11111111";
 			  blue  <= "00000000";
-		  elsif (clk'Event and clk='1') then
+		  elsif (rising_edge(clk)) then
 			  if (active = '1') then
 				  -- Default: Green background
 				  red   <= "00000000";
