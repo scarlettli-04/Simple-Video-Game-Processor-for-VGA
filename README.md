@@ -1,5 +1,5 @@
 # Simple Video Game Processor for VGA
-Simple Video Game Processor for VGA project for COE758 using Xilinx ISE CAD system and hardware evaluation platform based on Xilinx Spartan-3E FPGA.
+Simple Video Game Processor for VGA project using Xilinx ISE CAD system and hardware evaluation platform based on Xilinx Spartan-3E FPGA.
 
 ## Project Specifications
 The Simple Video-Game Processor (SVGP) should provide:
@@ -30,5 +30,20 @@ Back Porch        | 33     |
 Active image area | 480    |
 
 ## Methodology
+List of main project files:
+- [clock_divider.vhd](https://github.com/scarlettli-04/Simple-Video-Game-Processor-for-VGA/blob/main/project2/clock_divider.vhd)
+- [vga_sync.vhd](https://github.com/scarlettli-04/Simple-Video-Game-Processor-for-VGA/blob/main/project2/vga_sync.vhd)
+- [game_logic.vhd](https://github.com/scarlettli-04/Simple-Video-Game-Processor-for-VGA/blob/main/project2/game_logic.vhd)
+- [fram_gen.vhd](https://github.com/scarlettli-04/Simple-Video-Game-Processor-for-VGA/blob/main/project2/frame_gen.vhd)
+- [vga_controller.vhd](https://github.com/scarlettli-04/Simple-Video-Game-Processor-for-VGA/blob/main/project2/vga_controller.vhd)
+- [vga_controller.ucf](https://github.com/scarlettli-04/Simple-Video-Game-Processor-for-VGA/blob/main/project2/vga_controller.ucf)
+
+### Clock divider
+
+### VGA synchronization 
+
+### Game logic
+
+### Frame generation
 
 ## Results
