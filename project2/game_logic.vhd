@@ -30,10 +30,10 @@ entity game_logic is
            SW2        : in  STD_LOGIC; -- p2 movement up
            SW3        : in  STD_LOGIC; -- p2 movement down
 			  
-			  ball_x_pos : out STD_LOGIC_VECTOR (9 downto 0);
-			  ball_y_pos : out STD_LOGIC_VECTOR (9 downto 0);
-			  p1			 : out STD_LOGIC_VECTOR (9 downto 0);
-			  p2			 : out STD_LOGIC_VECTOR (9 downto 0));
+		   ball_x_pos : out STD_LOGIC_VECTOR (9 downto 0);
+		   ball_y_pos : out STD_LOGIC_VECTOR (9 downto 0);
+		   p1		  : out STD_LOGIC_VECTOR (9 downto 0);
+		   p2		  : out STD_LOGIC_VECTOR (9 downto 0));
 end game_logic;
 
 
@@ -44,13 +44,13 @@ architecture Behavioral of game_logic is
     constant PADDLE_W    : integer := 12; -- paddle width
     constant TOP_WALL    : integer := 10;
     constant BOTTOM_WALL : integer := 470;
-	 constant RIGHT_WALL  : integer := 10;
+	constant RIGHT_WALL  : integer := 10;
     constant LEFT_WALL 	 : integer := 630;
     constant TOP_GATE    : integer := 100;
     constant BOTTOM_GATE : integer := 370;
-	 constant SPEED		 : integer := 2;
+	constant SPEED		 : integer := 2;
 	 
-	 ---------------------- Ball position -----------------------
+	---------------------- Ball position -----------------------
     -- *Ball starts in the middle of the active image area (640 x 480)
     signal ball_x : integer range 0 to 639 := 320;
     signal ball_y : integer range 0 to 479 := 240;
