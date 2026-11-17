@@ -34,7 +34,7 @@ List of main project files:
 - [clock_divider.vhd](https://github.com/scarlettli-04/Simple-Video-Game-Processor-for-VGA/blob/main/project2/clock_divider.vhd)
 - [vga_sync.vhd](https://github.com/scarlettli-04/Simple-Video-Game-Processor-for-VGA/blob/main/project2/vga_sync.vhd)
 - [game_logic.vhd](https://github.com/scarlettli-04/Simple-Video-Game-Processor-for-VGA/blob/main/project2/game_logic.vhd)
-- [fram_gen.vhd](https://github.com/scarlettli-04/Simple-Video-Game-Processor-for-VGA/blob/main/project2/frame_gen.vhd)
+- [frame_gen.vhd](https://github.com/scarlettli-04/Simple-Video-Game-Processor-for-VGA/blob/main/project2/frame_gen.vhd)
 - [vga_controller.vhd](https://github.com/scarlettli-04/Simple-Video-Game-Processor-for-VGA/blob/main/project2/vga_controller.vhd)
 - [vga_controller.ucf](https://github.com/scarlettli-04/Simple-Video-Game-Processor-for-VGA/blob/main/project2/vga_controller.ucf)
 
