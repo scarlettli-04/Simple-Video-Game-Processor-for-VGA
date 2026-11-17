@@ -4,11 +4,11 @@
 -- 
 -- Create Date:    12:36:39 11/16/2026 
 -- Design Name: 
--- Module Name:    game - Behavioral 
+-- Module Name:    game logic - Behavioral 
 -- Project Name: 
 -- Target Devices: 
 -- Tool versions: 
--- Description: 	 game logic file AND RGB generation
+-- Description:    game logic file
 --
 -- Dependencies: 
 --
@@ -130,7 +130,7 @@ begin
 
                 -- Left paddle collision
                 if (dx = -1) and (ball_x <= 40) and (ball_y + BALL_SIZE >= p1_y) and (ball_y <= p1_y + PADDLE_H) then
-                    dx <= dx;
+                    dx <= -dx;
                 end if;
 
                 -- Right paddle collision
@@ -141,11 +141,11 @@ begin
                 -- Ball passes left or right gate
                 if (ball_x <= 0) or (ball_x >= 640) then
                     ball_x <= 320;
-						  ball_y <= 240;
-						  dx <= 1;
-						  dy <= 1;
-						  p1_y <= 240;
-						  p2_y <= 240;
+					ball_y <= 240;
+					dx <= 1;
+					dy <= 1;
+					p1_y <= 240;
+					p2_y <= 240;
                 end if;
 					 
 					 ball_x_pos <= std_logic_vector(to_signed(ball_x, ball_x_pos'length));
