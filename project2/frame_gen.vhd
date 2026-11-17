@@ -83,9 +83,9 @@ begin
 
 			  -- White borders
 			  if (x < TOP_WALL) or (x >= 630) or (y < TOP_WALL) or (y >= BOTTOM_WALL) then
-					red   <= "11111111";
-					green <= "11111111";
-					blue  <= "11111111";
+					red   <= "00000000";
+					green <= "00000000";
+					blue  <= "00000000";
 
 			  -- Blue player (p1)
 			  -- Paddle width 12 between 30 and 42 
