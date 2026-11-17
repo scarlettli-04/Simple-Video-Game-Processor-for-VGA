@@ -27,12 +27,12 @@ entity frame_gen is
 
            hpos       : in  STD_LOGIC_VECTOR(9 downto 0);
            vpos       : in  STD_LOGIC_VECTOR(9 downto 0);
-			  active		 : in  STD_LOGIC;
+		   active	  : in  STD_LOGIC;
 			  
-			  ball_x_pos : in STD_LOGIC_VECTOR (9 downto 0);
-			  ball_y_pos : in STD_LOGIC_VECTOR (9 downto 0);
-			  p1			 : in STD_LOGIC_VECTOR (9 downto 0);
-			  p2			 : in STD_LOGIC_VECTOR (9 downto 0);
+		   ball_x_pos : in STD_LOGIC_VECTOR (9 downto 0);
+		   ball_y_pos : in STD_LOGIC_VECTOR (9 downto 0);
+		   p1		  : in STD_LOGIC_VECTOR (9 downto 0);
+		   p2		  : in STD_LOGIC_VECTOR (9 downto 0);
 
            red        : out STD_LOGIC_VECTOR(7 downto 0);
            green      : out STD_LOGIC_VECTOR(7 downto 0);
@@ -46,11 +46,11 @@ architecture Behavioral of frame_gen is
     constant PADDLE_W    : integer := 12; -- paddle width
     constant TOP_WALL    : integer := 10;
     constant BOTTOM_WALL : integer := 470;
-	 constant RIGHT_WALL  : integer := 10;
+	constant RIGHT_WALL  : integer := 10;
     constant LEFT_WALL 	 : integer := 630;
     constant TOP_GATE    : integer := 100;
     constant BOTTOM_GATE : integer := 370;
-	 constant SPEED		 : integer := 2;
+	constant SPEED		 : integer := 2;
 
 begin
    --------------------- Colour generation --------------------
@@ -70,10 +70,10 @@ begin
     begin
         x 		:= to_integer(unsigned(hpos));
         y 		:= to_integer(unsigned(vpos));
-		  p1_y 	:= to_integer(unsigned(p1));
+		p1_y 	:= to_integer(unsigned(p1));
         p2_y 	:= to_integer(unsigned(p2));
-		  ball_x := to_integer(unsigned(ball_x_pos));
-        ball_y := to_integer(unsigned(ball_y_pos));
+		ball_x 	:= to_integer(unsigned(ball_x_pos));
+        ball_y 	:= to_integer(unsigned(ball_y_pos));
 		  
 		  if (active = '1') then
 			  -- Default: Green background
