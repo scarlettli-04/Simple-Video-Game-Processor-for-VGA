@@ -69,7 +69,7 @@ architecture Behavioral of frame_gen is
 
 begin
     --------------------- Colour generation --------------------
-    process(hpos, vpos, ball_x_pos, ball_y_pos, p1, p2, active)
+    process(clk, rst, hpos, vpos, active, ball_x_pos, ball_y_pos, p1, p2)
 		 -- Horizontal and vertical positions for pixel
 		 variable x : integer;
 		 variable y : integer;
@@ -111,7 +111,7 @@ begin
 						red   <= "00000000";
 						green <= "00000000";
 						blue  <= "00000000";
-				  elsif (((y >= WALL_LENGTH_y1) and (y >= TOP_GATE)) or ((y >= BOTTOM_GATE) and (y <= WALL_LENGTH_y2))) and 
+				  elsif (((y >= WALL_LENGTH_y1) and (y <= TOP_GATE)) or ((y >= BOTTOM_GATE) and (y <= WALL_LENGTH_y2))) and 
 					  	(((x >= RIGHT_WALL_x1) and (x <= RIGHT_WALL_x2)) or ((x >= LEFT_WALL_x1) and (x <= LEFT_WALL_x2))) then
 					    -- Left and right border (not including space allocated for gate)
 					  	-- Check if vpos is between wall length i) 20 < y < 100; ii) 360 < y < 460
@@ -142,7 +142,7 @@ begin
 				  ----------------------- Ball generation (p2) -----------------------
 				  -- Check if hpos is between (ball_x - 5) < x < (ball_x + 5)
 				  -- and if vpos is between (ball_y - 5) < y < (ball_y + 5)
-				  elsif (x >= ball_x - BALL_SIZE) and (x <= ball_x + BALL_SIZE) and (y >= ball_y - BALL_SIZE) and (y < ball_y + BALL_SIZE) then
+				  elsif (x >= ball_x - BALL_SIZE) and (x <= ball_x + BALL_SIZE) and (y >= ball_y - BALL_SIZE) and (y <= ball_y + BALL_SIZE) then
 						-- Check if ball passes gate --> ball changes to red
 						if (ball_x <= RIGHT_WALL_x1) or (ball_x >= LEFT_WALL_x2) then
 							red   <= "11111111";
