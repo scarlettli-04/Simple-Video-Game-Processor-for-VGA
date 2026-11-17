@@ -52,8 +52,6 @@ constant V_ACTIVE : integer := 480;      -- Active image area
 ------------ Horizontal and vertical counters ------------
 signal h_cnt : unsigned(9 downto 0) := (others => '0');
 signal v_cnt : unsigned(9 downto 0) := (others => '0');
--- signal h_cnt : integer range 0 to 800 := 0;
--- signal v_cnt : integer range 0 to 525 := 0;
 
 ------------------ Active video signals ------------------
 signal h_active_sig : STD_LOGIC;
