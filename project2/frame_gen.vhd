@@ -41,30 +41,30 @@ end frame_gen;
 
 architecture Behavioral of frame_gen is
 	--------------------- Dynamic elements ---------------------
-    constant BALL_SIZE   : integer := 5; -- HALF ball size
-    constant PADDLE_H    : integer := 40; -- HALF paddle height
-    constant PADDLE_W    : integer := 10; -- paddle width
+    constant BALL_SIZE   	: integer := 5; -- HALF ball size
+    constant PADDLE_H    	: integer := 40; -- HALF paddle height
+    constant PADDLE_W    	: integer := 10; -- paddle width
 	------------------------------------------------------------
 	-- Border dimensions: Top and bottom wall length
-	constant WALL_LENGTH_x1: integer := 10;
-	constant WALL_LENGTH_x2: integer := 630;
+	constant WALL_LENGTH_x1	: integer := 10;
+	constant WALL_LENGTH_x2	: integer := 630;
 	-- Border dimensions: Top and bottom wall width
-	constant TOP_WALL_y1: integer := 10;
-	constant TOP_WALL_y2: integer := 20;
-	constant BOTTOM_WALL_y1: integer := 460;
-	constant BOTTOM_WALL_y2: integer := 470;
+	constant TOP_WALL_y1	: integer := 10;
+	constant TOP_WALL_y2	: integer := 20;
+	constant BOTTOM_WALL_y1	: integer := 460;
+	constant BOTTOM_WALL_y2	: integer := 470;
 	-- Border dimensions: Right and left wall length
-	constant WALL_LENGTH_y1: integer := 20;
-	constant WALL_LENGTH_y2: integer := 460; 
+	constant WALL_LENGTH_y1	: integer := 20;
+	constant WALL_LENGTH_y2	: integer := 460; 
 	-- Border dimensions: Right and left wall width
-	constant RIGHT_WALL_x1: integer := 10;
-	constant RIGHT_WALL_x2: integer := 20;
-	constant LEFT_WALL_x1: integer := 620;
-	constant LEFT_WALL_x2: integer := 630;
+	constant RIGHT_WALL_x1	: integer := 10;
+	constant RIGHT_WALL_x2	: integer := 20;
+	constant LEFT_WALL_x1	: integer := 620;
+	constant LEFT_WALL_x2	: integer := 630;
 	---------------------- Gate dimensions --------------------- 
 	-- *Must interrupt the left and right walls
-	constant TOP_GATE    : integer := 100;
-    constant BOTTOM_GATE : integer := 360;
+	constant TOP_GATE    	: integer := 100;
+    constant BOTTOM_GATE 	: integer := 360;
 	------------------------------------------------------------
 
 begin
