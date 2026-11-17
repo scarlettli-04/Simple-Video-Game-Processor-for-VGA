@@ -188,10 +188,10 @@ begin
                 end if;
 				------------------------------------------------------------
 					 
-				 ball_x_pos <= std_logic_vector(to_signed(ball_x, ball_x_pos'length));
-				 ball_y_pos <= std_logic_vector(to_signed(ball_y, ball_y_pos'length));
-				 p1 <= std_logic_vector(to_signed(p1_y, p1'length));
-				 p2 <= std_logic_vector(to_signed(p2_y, p2'length));
+				ball_x_pos <= std_logic_vector(to_signed(ball_x, ball_x_pos'length));
+				ball_y_pos <= std_logic_vector(to_signed(ball_y, ball_y_pos'length));
+				p1 <= std_logic_vector(to_signed(p1_y, p1'length));
+				p2 <= std_logic_vector(to_signed(p2_y, p2'length));
 					 
             end if;
         end if;
