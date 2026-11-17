@@ -22,15 +22,15 @@ use IEEE.STD_LOGIC_1164.ALL;
 use IEEE.NUMERIC_STD.ALL;
 
 entity vga_sync is
-    Port ( clk_25 : in  STD_LOGIC;
-           rst    : in  STD_LOGIC;
+    Port ( clk_25 	: in  STD_LOGIC;
+           rst    	: in  STD_LOGIC;
           
            hsync 	: out STD_LOGIC;
            vsync 	: out STD_LOGIC;
-           active : out STD_LOGIC;
+           active 	: out STD_LOGIC;
           
-           hpos   : out STD_LOGIC_VECTOR (9 downto 0);
-           vpos   : out STD_LOGIC_VECTOR (9 downto 0));
+           hpos   	: out STD_LOGIC_VECTOR (9 downto 0);
+           vpos   	: out STD_LOGIC_VECTOR (9 downto 0));
 end vga_sync;
 
   
