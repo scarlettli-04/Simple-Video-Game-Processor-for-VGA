@@ -38,6 +38,9 @@ List of main project files:
 - [vga_controller.vhd](https://github.com/scarlettli-04/Simple-Video-Game-Processor-for-VGA/blob/main/project/vga_controller.vhd)
 - [vga_controller.ucf](https://github.com/scarlettli-04/Simple-Video-Game-Processor-for-VGA/blob/main/project/vga_controller.ucf)
 
+**Figure 1**. Static frame of running Pong game with pixel measurements
+![Alt text](diagrams/GameStaticFrame.png)
+
 ### Clock divider
 Divides the systems specified 50 MHz input clock to 25 MHz. Used to generate the pixel clock frequency in VGA synchronization.  
   
