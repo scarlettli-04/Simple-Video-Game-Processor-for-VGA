@@ -8,7 +8,7 @@
 -- Project Name: 
 -- Target Devices: 
 -- Tool versions: 
--- Description: 	 top level entity for vga
+-- Description:    top level entity for vga
 --
 -- Dependencies: 
 --
@@ -53,7 +53,7 @@ architecture Behavioral of vga_controller is
            vpos   	  : out STD_LOGIC_VECTOR (9 downto 0));
   end component;
 
-  component game is
+  component game_logic is
     Port ( clk        : in  STD_LOGIC;
            rst        : in  STD_LOGIC;
 
@@ -118,7 +118,7 @@ begin
                  hpos    		=> x,
                  vpos    		=> y);
   
-  sys_game : game
+  sys_game_logic : game_logic
 	  Port map ( clk     		=> clk,
 				 rst     		=> reset,
                  SW0     		=> switches(0),
