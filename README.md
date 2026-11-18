@@ -31,12 +31,12 @@ Active image area | 480
 
 ## Methodology
 List of main project files:
-- [clock_divider.vhd](https://github.com/scarlettli-04/Simple-Video-Game-Processor-for-VGA/blob/main/project2/clock_divider.vhd)
-- [vga_sync.vhd](https://github.com/scarlettli-04/Simple-Video-Game-Processor-for-VGA/blob/main/project2/vga_sync.vhd)
-- [game_logic.vhd](https://github.com/scarlettli-04/Simple-Video-Game-Processor-for-VGA/blob/main/project2/game_logic.vhd)
-- [frame_gen.vhd](https://github.com/scarlettli-04/Simple-Video-Game-Processor-for-VGA/blob/main/project2/frame_gen.vhd)
-- [vga_controller.vhd](https://github.com/scarlettli-04/Simple-Video-Game-Processor-for-VGA/blob/main/project2/vga_controller.vhd)
-- [vga_controller.ucf](https://github.com/scarlettli-04/Simple-Video-Game-Processor-for-VGA/blob/main/project2/vga_controller.ucf)
+- [clock_divider.vhd](https://github.com/scarlettli-04/Simple-Video-Game-Processor-for-VGA/blob/main/project/clock_divider.vhd)
+- [vga_sync.vhd](https://github.com/scarlettli-04/Simple-Video-Game-Processor-for-VGA/blob/main/project/vga_sync.vhd)
+- [game_logic.vhd](https://github.com/scarlettli-04/Simple-Video-Game-Processor-for-VGA/blob/main/project/game_logic.vhd)
+- [frame_gen.vhd](https://github.com/scarlettli-04/Simple-Video-Game-Processor-for-VGA/blob/main/project/frame_gen.vhd)
+- [vga_controller.vhd](https://github.com/scarlettli-04/Simple-Video-Game-Processor-for-VGA/blob/main/project/vga_controller.vhd)
+- [vga_controller.ucf](https://github.com/scarlettli-04/Simple-Video-Game-Processor-for-VGA/blob/main/project/vga_controller.ucf)
 
 ### Clock divider
 Divides the systems specified 50 MHz input clock to 25 MHz. Used to generate the pixel clock frequency in VGA synchronization.  

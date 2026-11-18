@@ -63,7 +63,7 @@ architecture Behavioral of frame_gen is
 	constant LEFT_WALL_x2	: integer := 630;
 	---------------------- Gate dimensions --------------------- 
 	-- *Must interrupt the left and right walls
-	constant TOP_GATE    	: integer := 100;
+	constant TOP_GATE    	: integer := 120;
     constant BOTTOM_GATE 	: integer := 360;
 	------------------------------------------------------------
 
