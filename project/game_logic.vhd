@@ -110,7 +110,7 @@ begin
 				-- Have ball pause red, then reset
 					pause_cnt <= pause_cnt - 1;
 					if (pause_cnt = 1)then
-						ball_x <= 320;
+						ball_x 	<= 320;
 						ball_y 	<= 240;
 						dx 		<= SPEED;
 						dy 		<= SPEED;
