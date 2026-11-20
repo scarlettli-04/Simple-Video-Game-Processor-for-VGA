@@ -108,51 +108,51 @@ architecture Behavioral of vga_controller is
 	-- vga_sync symbols
 	signal vga_active	: STD_LOGIC;
 
-	begin
-		sys_clock_divider : clock_divider 
-		Port map ( clk_in		=>	clk,
-				   clk_out		=>	pixel_clk);
+begin
+	sys_clock_divider : clock_divider 
+	Port map ( clk_in		=>	clk,
+			   clk_out		=>	pixel_clk);
 
-		sys_vga_sync : vga_sync
-		Port map ( clk_25		=> 	pixel_clk,
-				   rst			=> 	reset,
-				   hsync		=> 	H,
-				   vsync		=> 	V,
-				   active		=> 	vga_active,
-				   frame_tick	=> 	tick,
-				   hpos			=> 	x,
-				   vpos			=> 	y);
+	sys_vga_sync : vga_sync
+	Port map ( clk_25		=> 	pixel_clk,
+			   rst			=> 	reset,
+			   hsync		=> 	H,
+			   vsync		=> 	V,
+			   active		=> 	vga_active,
+			   frame_tick	=> 	tick,
+			   hpos			=> 	x,
+			   vpos			=> 	y);
 
-		sys_game_logic : game_logic
-		Port map ( clk			=> 	pixel_clk,
-				   rst			=> 	reset,
-				   frame_tick	=> 	tick,
-				   SW0			=> 	switches(0),
-				   SW1			=> 	switches(1),
-				   SW2			=> 	switches(2),
-				   SW3			=> 	switches(3),
-				   ball_x_pos	=> 	ball_x,
-				   ball_y_pos	=> 	ball_y,
-				   p1			=> 	p1_y,
-				   p2			=> 	p2_y);
+	sys_game_logic : game_logic
+	Port map ( clk			=> 	pixel_clk,
+			   rst			=> 	reset,
+			   frame_tick	=> 	tick,
+			   SW0			=> 	switches(0),
+			   SW1			=> 	switches(1),
+			   SW2			=> 	switches(2),
+			   SW3			=> 	switches(3),
+			   ball_x_pos	=> 	ball_x,
+			   ball_y_pos	=> 	ball_y,
+			   p1			=> 	p1_y,
+			   p2			=> 	p2_y);
 
-		sys_frame_gen : frame_gen
-		Port map ( clk			=>	pixel_clk,
-				   rst			=> 	reset,
-				   hpos			=> 	x,
-				   vpos       	=> 	y,
-				   active		=> 	vga_active,
-				   ball_x_pos	=> 	ball_x,
-				   ball_y_pos	=> 	ball_y,
-				   p1			=> 	p1_y,
-				   p2			=> 	p2_y,
-				   red			=> 	Rout,
-				   green		=> 	Gout,
-				   blue			=> 	Bout);
+	sys_frame_gen : frame_gen
+	Port map ( clk			=>	pixel_clk,
+			   rst			=> 	reset,
+			   hpos			=> 	x,
+			   vpos       	=> 	y,
+			   active		=> 	vga_active,
+			   ball_x_pos	=> 	ball_x,
+			   ball_y_pos	=> 	ball_y,
+			   p1			=> 	p1_y,
+			   p2			=> 	p2_y,
+			   red			=> 	Rout,
+			   green		=> 	Gout,
+			   blue			=> 	Bout);
 
-		process(clk)
-		begin 
-			DAC_CLK <= pixel_clk;
-		end process;
+	process(clk)
+	begin 
+		DAC_CLK <= pixel_clk;
+	end process;
 
 end Behavioral;
