@@ -36,7 +36,7 @@ entity vga_sync is
 end vga_sync;
 
   
-	architecture Behavioral of vga_sync is
+architecture Behavioral of vga_sync is
 	------------------ Horizontal parameters ------------------
 	constant H_TOTAL  : integer := 800;      -- Complete Line
 	constant H_FP     : integer := 16;       -- Front Porch
@@ -60,76 +60,76 @@ end vga_sync;
 	signal v_active_sig : STD_LOGIC;
 
 
+begin
+	----------- Horizontal and vertical counters -----------
+	process(clk_25)
 	begin
-		----------- Horizontal and vertical counters -----------
-		process(clk_25)
-		begin
-			if (rising_edge(clk_25)) then
-				-- check reset
-				if (rst = '1') then
+		if (rising_edge(clk_25)) then
+			-- check reset
+			if (rst = '1') then
+				h_cnt <= (others => '0');
+				v_cnt <= (others => '0');
+			else
+				-- check if h_cnt has reached complete line
+				if (h_cnt = H_TOTAL - 1) then
 					h_cnt <= (others => '0');
-					v_cnt <= (others => '0');
-				else
-					-- check if h_cnt has reached complete line
-					if (h_cnt = H_TOTAL - 1) then
-						h_cnt <= (others => '0');
-						
-						-- check if v_cnt has reached complete line
-						if (v_cnt = V_TOTAL - 1) then
-							v_cnt <= (others => '0');
-						else
-							v_cnt <= v_cnt + 1;
-						end if;
-					else 
-						h_cnt <= h_cnt + 1;
+					
+					-- check if v_cnt has reached complete line
+					if (v_cnt = V_TOTAL - 1) then
+						v_cnt <= (others => '0');
+					else
+						v_cnt <= v_cnt + 1;
 					end if;
+				else 
+					h_cnt <= h_cnt + 1;
 				end if;
 			end if;
-		end process;
+		end if;
+	end process;
 
-		--------------- Generate HSYNC and VSYNC ---------------
-		-- ex. for sync signal format ----------------------------__________--------
-		--                            <--    active    --><- FP -><- sync -><- BP ->
-		process(clk_25)
-		begin
-			if rising_edge(clk_25) then
-				if (rst = '1') then
+	--------------- Generate HSYNC and VSYNC ---------------
+	-- ex. for sync signal format ----------------------------__________--------
+	--                            <--    active    --><- FP -><- sync -><- BP ->
+	process(clk_25)
+	begin
+		if rising_edge(clk_25) then
+			if (rst = '1') then
+				hsync <= '1';
+				vsync <= '1';
+			else
+				if ((h_cnt >= H_ACTIVE + H_FP) AND (h_cnt < H_ACTIVE + H_FP + H_SYNC)) then
+					-- sync pulse is 96
+					-- 656 <= h_cnt < 752 snyc pulse is low
+					hsync <= '0';
+				else
 					hsync <= '1';
-					vsync <= '1';
-				else
-					if ((h_cnt >= H_ACTIVE + H_FP) AND (h_cnt < H_ACTIVE + H_FP + H_SYNC)) then
-						-- sync pulse is 96
-						-- 656 <= h_cnt < 752 snyc pulse is low
-						hsync <= '0';
-					else
-						hsync <= '1';
-					end if;
+				end if;
 
-					if ((v_cnt >= V_ACTIVE + V_FP) AND (v_cnt < V_ACTIVE + V_FP + V_SYNC)) then
-						-- sync pulse is 2
-						-- 490 <= v_cnt < 492 snyc pulse is low
-						vsync <= '0';
-					else
-						vsync <= '1';
-					end if;
+				if ((v_cnt >= V_ACTIVE + V_FP) AND (v_cnt < V_ACTIVE + V_FP + V_SYNC)) then
+					-- sync pulse is 2
+					-- 490 <= v_cnt < 492 snyc pulse is low
+					vsync <= '0';
+				else
+					vsync <= '1';
 				end if;
 			end if;
-		end process;
+		end if;
+	end process;
 
-		------------------- Active video area ------------------
-		-- 0 <= h_cnt < 640 --> pixel active in horizontal
-		h_active_sig <= '1' when (h_cnt < H_ACTIVE) else '0';
-		-- 0 <= v_cnt < 525 --> pixel active in vertical
-		v_active_sig <= '1' when (v_cnt < V_ACTIVE) else '0';
+	------------------- Active video area ------------------
+	-- 0 <= h_cnt < 640 --> pixel active in horizontal
+	h_active_sig <= '1' when (h_cnt < H_ACTIVE) else '0';
+	-- 0 <= v_cnt < 525 --> pixel active in vertical
+	v_active_sig <= '1' when (v_cnt < V_ACTIVE) else '0';
 
-		-- for current pixel to be in visible screen, BOTH counters must be within their active regions
-		active <= (h_active_sig) and (v_active_sig);
+	-- for current pixel to be in visible screen, BOTH counters must be within their active regions
+	active <= (h_active_sig) and (v_active_sig);
 
-		-------- Horizontal and vertical pixel position --------
-		hpos <= STD_LOGIC_VECTOR(h_cnt) when (h_active_sig = '1') else (others => '0');
-		vpos <= STD_LOGIC_VECTOR(v_cnt) when (v_active_sig = '1') else (others => '0');
+	-------- Horizontal and vertical pixel position --------
+	hpos <= STD_LOGIC_VECTOR(h_cnt) when (h_active_sig = '1') else (others => '0');
+	vpos <= STD_LOGIC_VECTOR(v_cnt) when (v_active_sig = '1') else (others => '0');
 
-		------------------ Generate frame tick ------------------
-		frame_tick <= '1' when (v_cnt = V_ACTIVE) and (h_cnt = 0) else '0';
+	------------------ Generate frame tick ------------------
+	frame_tick <= '1' when (v_cnt = V_ACTIVE) and (h_cnt = 0) else '0';
 
 end Behavioral;
