@@ -153,6 +153,6 @@ architecture Behavioral of vga_controller is
 		process(clk)
 		begin 
 			DAC_CLK <= pixel_clk;
-	end process;
+		end process;
 
 end Behavioral;
