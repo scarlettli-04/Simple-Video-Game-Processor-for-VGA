@@ -8,7 +8,7 @@
 -- Project Name: 
 -- Target Devices: 
 -- Tool versions: 
--- Description:     divide clock from 50 MHz to 25 MHz
+-- Description: 	 divide clock from 50 MHz to 25 MHz
 --
 -- Dependencies: 
 --
@@ -28,10 +28,10 @@ end clock_divider;
 architecture Behavioral of clock_divider is
 	signal temp	: STD_LOGIC := '0';
 	
+begin
+	process(clk_in)
 	begin
-		process(clk_in)
-		begin
-			if (rising_edge(clk_in)) then
+		if (rising_edge(clk_in)) then
 			temp <= not temp;
 		end if;
 	end process;
